@@ -232,3 +232,7 @@ data/*
 *.zip
 # Ignore the root-level raw dataset folder
 /raw/
+raw/
+*.tif
+*.tiff
+Thumbs.db
