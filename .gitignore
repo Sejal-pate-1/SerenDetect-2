@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Ignore downloaded datasets
+data/*
+!data/README.md
+
+# Ignore compressed dataset archives
+*.7z
+*.zip
+# Ignore the root-level raw dataset folder
+/raw/
