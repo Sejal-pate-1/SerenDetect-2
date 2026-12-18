@@ -1,34 +1,88 @@
-# Data
+# Dataset Documentation
 
-The dataset is NOT stored in this repository (about 2.7 GB).
+## 1. Dataset Overview
 
-## Dataset
+SerenDetect uses the **Intelligent Classification of Platelet Aggregates by Agonist Type (iPAC)** dataset for image classification and unseen-class detection experiments.
 
-- Name: Intelligent classification of platelet aggregates by agonist type (iPAC)
-- Source: Dryad
-- DOI: https://doi.org/10.5061/dryad.fn2z34tpz
-- File: ipacdata_revised.zip
-- Page: https://datadryad.org/dataset/doi:10.5061/dryad.fn2z34tpz
-  (a free Dryad login is needed to download)
-- License: [## Dataset License
-  CC0 1.0 Universal (Public Domain Dedication)
-  https://creativecommons.org/publicdomain/zero/1.0/]
+The dataset contains microscopic images of platelet aggregates under different agonist conditions.
 
-## Related paper
+## 2. Dataset Information
 
-Y. Zhou, A. Yasumoto, C. Lei, C.-J. Huang, H. Kobayashi, Y. Wu, S. Yan,
-C.-W. Sun, Y. Yatomi, and K. Goda, "Intelligent classification of platelet
-aggregates by agonist type", eLife 9, e52938 (2020).
+| Attribute     | Details                                                                            |
+| ------------- | ---------------------------------------------------------------------------------- |
+| Dataset       | iPAC                                                                               |
+| Source        | Dryad                                                                              |
+| DOI           | [https://doi.org/10.5061/dryad.fn2z34tpz](https://doi.org/10.5061/dryad.fn2z34tpz) |
+| Original File | `ipacdata_revised.zip`                                                             |
+| Format        | TIFF (`.tif`)                                                                      |
+| License       | CC0 1.0 Universal                                                                  |
 
-## Folders we use
+**Dataset:** [https://datadryad.org/dataset/doi:10.5061/dryad.fn2z34tpz](https://datadryad.org/dataset/doi:10.5061/dryad.fn2z34tpz)
 
-- classification/: 5 classes (ADP, Collagen, control, TRAP6, U46619),
-  about 12,000 grayscale .tif images per class (counts from our download)
-- Also present, not used yet: mixedconc/, subject1/ to subject4/
+## 3. Dataset Organization
 
-## Where to put it
+The `classification/` directory contains five classes:
 
-Unzip so the path is:
-data/raw/dryad_ipac/ipacdata_revised/classification/<class folders>
+1. ADP
+2. Collagen
+3. control
+4. TRAP6
+5. U46619
 
-Anything under data/ is ignored by Git, so these files are never committed.
+The original archive also includes `mixedconc/` and `subject1/` to `subject4/`, which are not currently used in the experiments.
+
+Exact image counts and image properties will be documented after dataset inspection.
+
+## 4. Local Directory Structure
+
+The original dataset is stored locally and excluded from GitHub because of its size.
+
+```text
+SerenDetect-2/
+├── data/
+│   ├── README.md
+│   ├── raw/
+│   │   └── dryad_ipac/
+│   │       └── ipacdata_revised/
+│   │           ├── classification/
+│   │           │   ├── ADP/
+│   │           │   ├── Collagen/
+│   │           │   ├── control/
+│   │           │   ├── TRAP6/
+│   │           │   └── U46619/
+│   │           ├── mixedconc/
+│   │           └── subject1/ ... subject4/
+│   └── processed/
+├── notebooks/
+├── src/
+├── graphs/
+├── metrics/
+├── README.md
+├── LICENSE
+└── .gitignore
+```
+
+## 5. Data Management
+
+- Original dataset files are excluded from Git using `.gitignore`.
+- Keep the original dataset unchanged.
+- Store processed data separately under `data/processed/`.
+- Maintain identical preprocessing procedures and data splits across team members.
+- Use fixed random seeds and shared split files for reproducibility.
+
+## 6. Licensing and References
+
+**Dataset License:** CC0 1.0 Universal
+[https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/)
+
+**Project Code License:** MIT License (see root `LICENSE` file).
+
+The project code license does not replace the original dataset license.
+
+**Dataset Citation:**
+
+Zhou, Yuqi; Yasumoto, Atsushi; Lei, Cheng; Huang, Chun-Jung; Kobayashi, Hirofumi; Wu, Yunzhao; Yan, Sheng; Sun, Chia-Wei; Yatomi, Yutaka; Goda, Keisuke (2020). _Intelligent classification of platelet aggregates by agonist type_ [Dataset]. Dryad. [https://doi.org/10.5061/dryad.fn2z34tpz](https://doi.org/10.5061/dryad.fn2z34tpz)
+
+### Related Research Paper
+
+Zhou, Y., Yasumoto, A., Lei, C., Huang, C.-J., Kobayashi, H., Wu, Y., Yan, S., Sun, C.-W., Yatomi, Y., & Goda, K. (2020). Intelligent classification of platelet aggregates by agonist type. _eLife, 9_, e52938. [https://doi.org/10.7554/eLife.52938](https://doi.org/10.7554/eLife.52938)
