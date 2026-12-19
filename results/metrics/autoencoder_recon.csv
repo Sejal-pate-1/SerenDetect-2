@@ -1,0 +1,6 @@
+hidden_class,auroc,epochs,quick_run
+ADP,0.4731,5,False
+Collagen,0.5959,5,False
+TRAP6,0.5239,5,False
+U46619,0.6402,5,False
+control,0.2869,5,False
